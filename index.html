@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overlay CriptTFPS — Tela</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --neon-purple: #a855f7;
+    --neon-pink: #ff2bd6;
+    --neon-cyan: #7dd3fc;
+    --ink: #f5e9ff;
+    --glow-soft: rgba(168,85,247,0.55);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:100%; height:100%; background:transparent; overflow:hidden; font-family:'Rajdhani',sans-serif; }
+
+  .stage { position:fixed; inset:0; pointer-events:none; }
+
+  .bracket { position:absolute; width:64px; height:64px; border:4px solid var(--neon-pink); filter:drop-shadow(0 0 8px var(--glow-soft)); opacity:.9; }
+  .bracket.tl { top:18px; left:18px; border-right:none; border-bottom:none; }
+  .bracket.tr { top:18px; right:18px; border-left:none; border-bottom:none; }
+  .bracket.bl { bottom:64px; left:18px; border-right:none; border-top:none; }
+  .bracket.br { bottom:64px; right:18px; border-left:none; border-top:none; }
+
+  .particle { position:absolute; bottom:-20px; border-radius:50%; background: radial-gradient(circle, var(--neon-pink), transparent 70%);
+    opacity:.8; animation-name: float; animation-timing-function: linear; animation-iteration-count: infinite; }
+  @keyframes float { to { transform: translateY(-110vh) translateX(var(--drift,0px)); opacity:0; } }
+
+  /* Ticker */
+  .ticker { position:absolute; left:0; right:0; bottom:0; height:46px; display:flex; align-items:stretch;
+    background:rgba(10,0,20,.62); }
+  .ticker::before { content:""; position:absolute; top:0; left:0; right:0; height:3px;
+    background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink), var(--neon-cyan), var(--neon-purple));
+    background-size: 200% 100%; animation: flow 4s linear infinite; filter:drop-shadow(0 0 8px var(--glow-soft)); }
+  @keyframes flow { to { background-position: -200% 0; } }
+
+  .ticker-label { flex:0 0 auto; display:flex; align-items:center; padding:0 26px 0 20px; margin-right:-14px; z-index:1;
+    font-family:'Orbitron',sans-serif; font-weight:800; font-size:16px; letter-spacing:2px; color:#05020a;
+    background:linear-gradient(90deg,var(--neon-purple),var(--neon-pink));
+    clip-path: polygon(0 0, 100% 0, 86% 100%, 0% 100%);
+    box-shadow:0 0 18px var(--neon-pink); }
+
+  .ticker-track { flex:1 1 auto; overflow:hidden; position:relative; display:flex; align-items:center; }
+  .ticker-move { display:flex; width:max-content; animation: ticker-scroll 20s linear infinite; }
+  .ticker-move span { white-space:nowrap; padding-right:70px; font-family:'Rajdhani',sans-serif; font-weight:600;
+    font-size:19px; letter-spacing:.5px; color:var(--ink); text-shadow:0 0 8px var(--glow-soft); }
+  @keyframes ticker-scroll { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="bracket tl"></div>
+    <div class="bracket tr"></div>
+    <div class="bracket bl"></div>
+    <div class="bracket br"></div>
+    <div id="particles"></div>
+    <div class="ticker">
+      <div class="ticker-label">CRIPTTFPS</div>
+      <div class="ticker-track">
+        <div class="ticker-move" id="tickerMove">
+          <span id="tickerTextA"></span>
+          <span id="tickerTextB" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+<script>
+  const params = new URLSearchParams(location.search);
+
+  const DEFAULT_TICKER = 'SEGUE NA TWITCH PRA NÃO PERDER A LIVE • SIGA NO X: @CriptFPS • META DO DIA: 50 SEGUIDORES • NOVO FOLLOWER = ALEGRIA NO CHAT • BORA SUBIR DE RANK JUNTOS';
+  const tickerText = params.get('ticker') || DEFAULT_TICKER;
+  document.getElementById('tickerTextA').textContent = tickerText;
+  document.getElementById('tickerTextB').textContent = tickerText;
+
+  const move = document.getElementById('tickerMove');
+  const dur = Math.max(14, tickerText.length * 0.16);
+  move.style.animationDuration = dur + 's';
+
+  const field = document.getElementById('particles');
+  const COUNT = 16;
+  for (let i=0;i<COUNT;i++){
+    const p = document.createElement('div');
+    p.className='particle';
+    const size = 4+Math.random()*6;
+    p.style.width=size+'px'; p.style.height=size+'px';
+    p.style.left = Math.random()*100+'vw';
+    p.style.setProperty('--drift', (Math.random()*80-40)+'px');
+    const pdur = 6+Math.random()*6;
+    p.style.animationDuration = pdur+'s';
+    p.style.animationDelay = (Math.random()*pdur)+'s';
+    field.appendChild(p);
+  }
+</script>
+</body>
+</html>

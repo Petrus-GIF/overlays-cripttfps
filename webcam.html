@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overlay CriptTFPS — Webcam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --neon-purple:#a855f7; --neon-pink:#ff2bd6; --neon-cyan:#7dd3fc; --ink:#f5e9ff;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:100%; height:100%; background:transparent; overflow:hidden; }
+
+  .frame { position:fixed; inset:10px; border-radius:18px; border:6px solid var(--neon-purple);
+    box-shadow: 0 0 18px var(--neon-purple), inset 0 0 18px var(--neon-pink);
+    animation: glow 2.4s ease-in-out infinite, hue 7s linear infinite; }
+  @keyframes glow {
+    0%,100% { box-shadow:0 0 14px var(--neon-purple), inset 0 0 14px var(--neon-pink); }
+    50% { box-shadow:0 0 30px var(--neon-pink), inset 0 0 30px var(--neon-purple); }
+  }
+  @keyframes hue { from { filter:hue-rotate(0deg);} to { filter:hue-rotate(360deg);} }
+
+  .corner { position:fixed; width:34px; height:34px; border:4px solid var(--neon-cyan); filter:drop-shadow(0 0 6px var(--neon-cyan)); }
+  .corner.tl { top:0; left:0; border-right:none; border-bottom:none; border-top-left-radius:16px; }
+  .corner.tr { top:0; right:0; border-left:none; border-bottom:none; border-top-right-radius:16px; }
+  .corner.bl { bottom:0; left:0; border-right:none; border-top:none; border-bottom-left-radius:16px; }
+  .corner.br { bottom:0; right:0; border-left:none; border-top:none; border-bottom-right-radius:16px; }
+
+  .tag { position:fixed; left:50%; bottom:-2px; transform:translateX(-50%); padding:4px 18px; border-radius:8px 8px 0 0;
+    background:linear-gradient(90deg,var(--neon-purple),var(--neon-pink)); font-family:'Orbitron',sans-serif; font-weight:900;
+    font-size:14px; letter-spacing:2px; color:#05020a; box-shadow:0 0 14px var(--neon-pink); }
+</style>
+</head>
+<body>
+  <div class="frame"></div>
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+  <div class="tag">CRIPTTFPS</div>
+</body>
+</html>
