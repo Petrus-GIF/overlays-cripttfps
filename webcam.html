@@ -14,33 +14,17 @@
   * { margin:0; padding:0; box-sizing:border-box; }
   html,body { width:100%; height:100%; background:transparent; overflow:hidden; }
 
-  .frame { position:fixed; inset:2.2vmin; border-radius:4vmin; border:1.3vmin solid var(--neon-purple);
-    box-shadow: 0 0 3vmin var(--neon-purple), inset 0 0 3vmin var(--neon-pink);
+  .frame { position:fixed; inset:3vmin; border-radius:5vmin; border:5vmin solid var(--neon-purple);
+    box-shadow: 0 0 4vmin var(--neon-purple), inset 0 0 4vmin var(--neon-pink);
     animation: glow 2.4s ease-in-out infinite, hue 7s linear infinite; }
   @keyframes glow {
-    0%,100% { box-shadow:0 0 2.2vmin var(--neon-purple), inset 0 0 2.2vmin var(--neon-pink); }
-    50% { box-shadow:0 0 4.5vmin var(--neon-pink), inset 0 0 4.5vmin var(--neon-purple); }
+    0%,100% { box-shadow:0 0 3vmin var(--neon-purple), inset 0 0 3vmin var(--neon-pink); }
+    50% { box-shadow:0 0 6vmin var(--neon-pink), inset 0 0 6vmin var(--neon-purple); }
   }
   @keyframes hue { from { filter:hue-rotate(0deg);} to { filter:hue-rotate(360deg);} }
-
-  .corner { position:fixed; width:9vmin; height:9vmin; border:1vmin solid var(--neon-cyan); filter:drop-shadow(0 0 1.2vmin var(--neon-cyan)); }
-  .corner.tl { top:0; left:0; border-right:none; border-bottom:none; border-top-left-radius:3.5vmin; }
-  .corner.tr { top:0; right:0; border-left:none; border-bottom:none; border-top-right-radius:3.5vmin; }
-  .corner.bl { bottom:0; left:0; border-right:none; border-top:none; border-bottom-left-radius:3.5vmin; }
-  .corner.br { bottom:0; right:0; border-left:none; border-top:none; border-bottom-right-radius:3.5vmin; }
-
-  .tag { position:fixed; left:50%; bottom:1.8vmin; transform:translateX(-50%); padding:1.3vmin 5vmin; border-radius:1.8vmin;
-    background:linear-gradient(90deg,var(--neon-purple),var(--neon-pink)); font-family:'Orbitron',sans-serif; font-weight:900;
-    font-size:5vmin; letter-spacing:0.5vmin; color:#05020a; box-shadow:0 0 3vmin var(--neon-pink); white-space:nowrap;
-    max-width:88vw; overflow:hidden; text-overflow:ellipsis; }
 </style>
 </head>
 <body>
   <div class="frame"></div>
-  <div class="corner tl"></div>
-  <div class="corner tr"></div>
-  <div class="corner bl"></div>
-  <div class="corner br"></div>
-  <div class="tag">CRIPTTFPS</div>
 </body>
 </html>
