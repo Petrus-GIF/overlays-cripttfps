@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overlay CriptTFPS — TikTok Vertical</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --neon-purple:#a855f7; --neon-pink:#ff2bd6; --neon-cyan:#7dd3fc; --ink:#f5e9ff;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1080px; height:1920px; background:transparent; overflow:hidden; font-family:'Barlow Condensed', sans-serif; }
+
+  .zone { position:absolute; left:0; width:1080px; }
+
+  /* Webcam: 0 - 672px (transparente, so a moldura) */
+  #webcam-zone { top:0; height:672px; }
+  #webcam-zone .frame { position:absolute; inset:10px; border-radius:10px; border:4px solid var(--neon-purple);
+    box-shadow: 0 0 16px var(--neon-purple), inset 0 0 16px var(--neon-pink);
+    animation: glow 2.4s ease-in-out infinite, hue 7s linear infinite; }
+
+  @keyframes glow {
+    0%,100% { box-shadow:0 0 12px var(--neon-purple), inset 0 0 12px var(--neon-pink); }
+    50% { box-shadow:0 0 22px var(--neon-pink), inset 0 0 22px var(--neon-purple); }
+  }
+  @keyframes hue { from { filter:hue-rotate(0deg);} to { filter:hue-rotate(360deg);} }
+
+  /* Faixa de alerta + marca: 672 - 752px */
+  #brand-zone { top:672px; height:80px; display:flex; align-items:center; justify-content:space-between;
+    padding:0 28px; background:linear-gradient(90deg, var(--neon-purple), var(--neon-pink));
+    box-shadow:0 0 20px rgba(168,85,247,0.6); }
+  #brand-zone .logo { font-family:'Orbitron', sans-serif; font-weight:900; font-size:30px; letter-spacing:0.06em;
+    color:#05020a; text-shadow:0 0 10px rgba(255,255,255,0.5); }
+  #brand-zone .logo span { color:#0C0718; }
+  #alert-slot { font-family:'Barlow Condensed', sans-serif; font-weight:700; font-size:22px; letter-spacing:0.04em;
+    color:#05020a; display:flex; align-items:center; gap:10px; }
+  #alert-slot .dot { width:12px; height:12px; border-radius:50%; background:#ff4444;
+    box-shadow:0 0 10px 3px rgba(255,68,68,0.7); animation:pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{ transform:scale(1); opacity:1;} 50%{ transform:scale(1.3); opacity:0.6;} }
+
+  /* Jogo: 752 - 1616px (transparente, so linhas separadoras) */
+  #game-zone { top:752px; height:864px; }
+  #game-zone::before, #game-zone::after { content:""; position:absolute; left:0; width:100%; height:2px;
+    background:linear-gradient(90deg, transparent, var(--neon-purple), var(--neon-pink), var(--neon-purple), transparent);
+    box-shadow:0 0 10px var(--neon-pink); }
+  #game-zone::before { top:0; }
+  #game-zone::after { bottom:0; }
+
+  /* Identidade do canal: 1616 - 1920px */
+  #cards-zone { top:1616px; height:304px; background:rgba(12,7,24,0.85); backdrop-filter:blur(6px);
+    display:flex; align-items:center; justify-content:center; overflow:hidden;
+    border-top:2px solid var(--neon-purple); box-shadow:0 -4px 20px rgba(168,85,247,0.35); }
+
+  .card { position:absolute; width:100%; height:100%; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; gap:10px; opacity:0; text-align:center; padding:0 40px;
+    animation: cardCycle 20s infinite; }
+  .card .title { font-family:'Orbitron', sans-serif; font-weight:900; font-size:30px; color:var(--ink);
+    letter-spacing:0.04em; text-shadow:0 0 14px var(--neon-purple); }
+  .card .sub { font-family:'Barlow Condensed', sans-serif; font-weight:700; font-size:26px; color:var(--neon-cyan);
+    letter-spacing:0.06em; }
+  .card .bar { position:absolute; bottom:18px; left:50%; transform:translateX(-50%); width:160px; height:4px;
+    border-radius:2px; background:rgba(245,233,255,0.15); overflow:hidden; }
+  .card .bar i { display:block; height:100%; width:0%; background:linear-gradient(90deg, var(--neon-purple), var(--neon-pink));
+    animation: barFill 20s infinite; }
+
+  #card1 { animation-delay:0s; }
+  #card2 { animation-delay:-5s; }
+  #card3 { animation-delay:-10s; }
+  #card4 { animation-delay:-15s; }
+  #card1 .bar i { animation-delay:0s; }
+  #card2 .bar i { animation-delay:-5s; }
+  #card3 .bar i { animation-delay:-10s; }
+  #card4 .bar i { animation-delay:-15s; }
+
+  @keyframes cardCycle {
+    0%   { opacity:0; transform:translateY(14px); }
+    2%   { opacity:1; transform:translateY(0); }
+    23%  { opacity:1; transform:translateY(0); }
+    25%  { opacity:0; transform:translateY(-14px); }
+    100% { opacity:0; }
+  }
+  @keyframes barFill {
+    0%    { width:0%; }
+    24%   { width:100%; }
+    25%   { width:100%; }
+    25.5% { width:0%; }
+    100%  { width:0%; }
+  }
+</style>
+</head>
+<body>
+
+  <div id="webcam-zone" class="zone">
+    <div class="frame"></div>
+  </div>
+
+  <div id="brand-zone" class="zone">
+    <div class="logo">CRIPT<span>TFPS</span></div>
+    <div id="alert-slot"><span class="dot"></span><span id="alert-text">AO VIVO</span></div>
+  </div>
+
+  <div id="game-zone" class="zone"></div>
+
+  <div id="cards-zone" class="zone">
+    <div id="card1" class="card">
+      <div class="title">@CRIPTTFPS</div>
+      <div class="sub">AO VIVO AGORA · XBOX SERIES S</div>
+      <div class="bar"><i></i></div>
+    </div>
+    <div id="card2" class="card">
+      <div class="title">ME SEGUE EM TUDO</div>
+      <div class="sub">Twitch · Kick · X · YouTube</div>
+      <div class="bar"><i></i></div>
+    </div>
+    <div id="card3" class="card">
+      <div class="title">ENTRA NO DISCORD</div>
+      <div class="sub">discord.gg/r3tjrnTrG4</div>
+      <div class="bar"><i></i></div>
+    </div>
+    <div id="card4" class="card">
+      <div class="title">CLT DE DIA</div>
+      <div class="sub">GUERREIRO NAS FOLGAS</div>
+      <div class="bar"><i></i></div>
+    </div>
+  </div>
+
+  <script>
+    // Outro app/bot pode atualizar o alerta assim:
+    // window.postMessage({type:'cripttfps-alert', text:'Novo seguidor: @fulano'}, '*')
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'cripttfps-alert' && typeof e.data.text === 'string') {
+        document.getElementById('alert-text').textContent = e.data.text;
+      }
+    });
+  </script>
+</body>
+</html>
